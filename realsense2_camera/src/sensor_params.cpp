@@ -141,7 +141,8 @@ rcl_interfaces::msg::ParameterDescriptor SensorParams::get_parameter_descriptor(
         range.from_value = static_cast<int64_t>(option_range.min);
         range.to_value = static_cast<int64_t>(option_range.max);
         range.step = static_cast<uint64_t>(option_range.step);
-        parameter_descriptor.integer_range.push_back(range);
+        if (!std::is_same<T, bool>::value)
+            parameter_descriptor.integer_range.push_back(range);
 
         if (std::is_same<T, bool>::value) 
         {
